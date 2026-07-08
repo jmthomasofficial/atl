@@ -167,6 +167,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Jira paragraph lines that collide with markdown block markup now survive the
+  md-view round trip.** A wiki paragraph line whose literal text is a ```` ``` ````
+  fence run or a `---`/`***`/`___` thematic break is escaped in the `.md` read
+  view (a single leading backslash), so editing the paragraph no longer fails
+  `jira apply` on an "unterminated code fence" and a dash line no longer silently
+  upgrades to a wiki `----` horizontal rule. The escape is reversed on apply, so
+  untouched and edited paragraphs both round-trip byte-identically. Views rendered
+  by an older binary refresh on the next `jira pull`/`jira render`.
 - **Jira attachment uploads now stream from disk.** `jira issue attachment
   upload` no longer buffers both the local file and multipart request body in
   memory, and it avoids the normal JSON client's whole-request timeout for
